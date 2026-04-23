@@ -1,0 +1,1295 @@
+/* ============================================
+   HELADOS QUÉ RICOS - Hoja de estilos
+   ============================================
+   Este archivo controla CÓMO SE VE todo.
+   Piensa en él como el "vestuario" del sitio.
+*/
+
+/* --- Variables de colores ---
+   Nuestros "frasquitos de pintura" con nombre.
+*/
+:root {
+    --crema: #FFF3E0;
+    --rosa: #E84B8A;
+    --chocolate: #5C3D2E;
+    --menta: #2EC4B6;
+    --mango: #F9A826;
+    --blanco: #FFFFFF;
+    --negro-suave: #2D2D2D;
+}
+
+/* --- Reset básico ---
+   Limpiamos los estilos por defecto del navegador.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Cuando haces clic en un enlace del menú (ej: "Nosotros"),
+   la página se desliza suavemente en vez de saltar de golpe */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    background-color: var(--blanco);
+    color: var(--chocolate);
+    line-height: 1.6;
+}
+
+/* ============================================
+   HEADER (Barra de navegación)
+   ============================================
+   position: fixed = se queda pegada arriba aunque hagas scroll.
+   z-index: 1000 = siempre aparece POR ENCIMA de todo lo demás.
+   Imagina que las capas son transparencias apiladas;
+   z-index dice cuál va arriba.
+*/
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+/* Contenedor interno del header: pone el logo a la izquierda
+   y el menú a la derecha usando flexbox.
+   Flexbox = una forma de alinear cosas en fila, como poner
+   libros en un estante. */
+.header-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* El logo: es un enlace (<a>) estilizado como texto grande */
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--rosa);
+    text-decoration: none;
+}
+
+/* --- Menú hamburguesa (solo se ve en celular) ---
+   Son 3 rayitas horizontales. En pantallas grandes se esconde.
+*/
+.menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.menu-btn span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--chocolate);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* --- Enlaces de navegación ---
+   Cada enlace del menú (Inicio, Nosotros, Menú, etc.)
+*/
+.nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--chocolate);
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Efecto hover: cuando pasas el mouse por encima,
+   el texto cambia de color */
+.nav-link:hover {
+    color: var(--rosa);
+}
+
+/* Línea animada debajo del enlace al pasar el mouse.
+   ::after crea un elemento invisible que aparece al hacer hover */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--rosa);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================
+   La sección protagonista. Ocupa toda la pantalla
+   (100vh = 100% de la altura de la ventana).
+   Usa una imagen de fondo de helados.
+*/
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    background-image: url('https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Capa oscura semi-transparente sobre la foto.
+   Sin esto, el texto blanco se perdería contra la imagen.
+   Es como poner un vidrio ahumado sobre la foto. */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(92, 61, 46, 0.85) 0%,
+        rgba(232, 75, 138, 0.6) 100%
+    );
+}
+
+/* Contenido del hero (texto y botones).
+   z-index: 2 = aparece POR ENCIMA de la capa oscura. */
+.hero-contenido {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+    max-width: 800px;
+}
+
+.hero-subtitulo {
+    font-size: 18px;
+    color: var(--mango);
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.hero-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: var(--blanco);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-descripcion {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto 35px;
+}
+
+/* --- Botones ---
+   .btn = estilos comunes a TODOS los botones.
+   .btn-primario = el botón principal (rosa, llama la atención).
+   .btn-secundario = el botón secundario (borde blanco, más sutil).
+*/
+.hero-botones {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-primario {
+    background-color: var(--rosa);
+    color: var(--blanco);
+    border: 2px solid var(--rosa);
+}
+
+.btn-primario:hover {
+    background-color: #d63a75;
+    border-color: #d63a75;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(232, 75, 138, 0.4);
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--blanco);
+    border: 2px solid var(--blanco);
+}
+
+.btn-secundario:hover {
+    background-color: var(--blanco);
+    color: var(--rosa);
+    transform: translateY(-3px);
+}
+
+/* ============================================
+   CONTENEDOR GENERAL
+   ============================================
+   Un "contenedor" limita el ancho del contenido para que
+   no se estire de lado a lado en pantallas gigantes.
+   max-width: 1200px = nunca será más ancho que 1200 píxeles.
+   margin: 0 auto = lo centra horizontalmente.
+   Es como poner un marco a un cuadro.
+*/
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* ============================================
+   TÍTULOS DE SECCIÓN (reutilizable)
+   ============================================
+   Todas las secciones (Nosotros, Menú, Galería, etc.)
+   tendrán el mismo estilo de título para que el sitio
+   se vea consistente y profesional.
+*/
+.seccion-titulo {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.seccion-subtitulo {
+    font-size: 14px;
+    color: var(--menta);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.seccion-titulo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--chocolate);
+    margin-bottom: 15px;
+}
+
+/* Línea decorativa debajo del título.
+   Es un detalle sutil que separa el título del contenido. */
+.linea-decorativa {
+    width: 60px;
+    height: 3px;
+    background-color: var(--rosa);
+    margin: 0 auto;
+    border-radius: 3px;
+}
+
+/* ============================================
+   SECCIÓN NOSOTROS
+   ============================================ */
+.nosotros {
+    padding: 100px 0;
+    background-color: var(--blanco);
+}
+
+/* Contenido lado a lado: imagen izquierda, texto derecha.
+   display: flex los pone en fila.
+   gap: 60px = espacio entre la imagen y el texto.
+   align-items: center = los alinea verticalmente al centro.
+*/
+.nosotros-contenido {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+/* La imagen ocupa el 45% del ancho disponible */
+.nosotros-imagen {
+    flex: 0 0 45%;
+}
+
+.nosotros-imagen img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* El texto ocupa el espacio restante */
+.nosotros-texto {
+    flex: 1;
+}
+
+.nosotros-texto h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--chocolate);
+    margin-bottom: 20px;
+}
+
+.nosotros-texto p {
+    font-size: 16px;
+    color: #6B5B50;
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+/* --- Tarjetas de datos (30+ Sabores, 2 Sedes, etc.) ---
+   Son 3 mini-tarjetas en fila con un ícono, número y texto.
+*/
+.nosotros-datos {
+    display: flex;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.dato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: var(--crema);
+    padding: 20px 25px;
+    border-radius: 12px;
+    flex: 1;
+}
+
+/* El ícono de Font Awesome (helado, tienda, corazón) */
+.dato i {
+    font-size: 24px;
+    color: var(--rosa);
+    margin-bottom: 8px;
+}
+
+.dato-numero {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--chocolate);
+}
+
+.dato-texto {
+    font-size: 13px;
+    color: #8B7B70;
+    font-weight: 500;
+}
+
+/* ============================================
+   SECCIÓN MENÚ DE SABORES
+   ============================================ */
+.menu-section {
+    padding: 100px 0;
+    background-color: var(--crema);
+}
+
+/* --- Botones de filtro (Todos, Clásicos, Especiales, Tropicales) ---
+   Permiten al visitante ver solo una categoría de sabores.
+*/
+.menu-filtros {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filtro-btn {
+    padding: 10px 25px;
+    border: 2px solid var(--rosa);
+    background-color: transparent;
+    color: var(--rosa);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Estilo del filtro seleccionado (activo) */
+.filtro-btn.activo,
+.filtro-btn:hover {
+    background-color: var(--rosa);
+    color: var(--blanco);
+}
+
+/* --- Cuadrícula de tarjetas ---
+   CSS Grid organiza las tarjetas en filas y columnas automáticas.
+   repeat(auto-fill, minmax(320px, 1fr)) significa:
+   "Pon tantas columnas como quepan, cada una mínimo 320px de ancho"
+   Es como un estante que acomoda los helados según el espacio.
+*/
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* --- Cada tarjeta de sabor --- */
+.menu-card {
+    background-color: var(--blanco);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+/* Al pasar el mouse, la tarjeta se eleva y la sombra crece.
+   Es como si el helado saltara de la vitrina hacia ti. */
+.menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Contenedor de la imagen de cada tarjeta */
+.menu-card-img {
+    position: relative;
+    overflow: hidden;
+    height: 220px;
+}
+
+.menu-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Al hacer hover, la imagen hace zoom suave */
+.menu-card:hover .menu-card-img img {
+    transform: scale(1.1);
+}
+
+/* Badge = etiqueta pequeña sobre la imagen (Popular, Nuevo, etc.)
+   position: absolute la pega en una esquina de la imagen */
+.menu-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--rosa);
+    color: var(--blanco);
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.especial-badge {
+    background-color: var(--menta);
+}
+
+/* Información debajo de la imagen */
+.menu-card-info {
+    padding: 20px 25px 25px;
+}
+
+.menu-card-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--chocolate);
+    margin-bottom: 8px;
+}
+
+.menu-card-info p {
+    font-size: 14px;
+    color: #8B7B70;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Footer de la tarjeta: precio a la izquierda, botón a la derecha */
+.menu-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #F0E8E0;
+    padding-top: 15px;
+}
+
+.precio {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--rosa);
+}
+
+/* Botón "Pedir" pequeño con flecha */
+.btn-pedir {
+    text-decoration: none;
+    color: var(--menta);
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: gap 0.3s ease;
+}
+
+/* Al hacer hover, la flecha se mueve a la derecha */
+.btn-pedir:hover {
+    gap: 10px;
+    color: var(--rosa);
+}
+
+/* Tarjeta oculta por el filtro */
+.menu-card.oculta {
+    display: none;
+}
+
+/* ============================================
+   SECCIÓN GALERÍA
+   ============================================
+   Usamos CSS Grid con áreas de diferentes tamaños.
+   Algunas fotos son "grandes" (ocupan 2 columnas),
+   creando un mosaico dinámico como un feed de Instagram.
+*/
+.galeria {
+    padding: 100px 0;
+    background-color: var(--blanco);
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* Cada foto de la galería */
+.galeria-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 250px;
+    cursor: pointer;
+}
+
+/* Las fotos marcadas como "grande" ocupan 2 columnas */
+.galeria-item.grande {
+    grid-column: span 2;
+    height: 300px;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.galeria-item:hover img {
+    transform: scale(1.08);
+}
+
+/* Overlay = capa que aparece al pasar el mouse sobre la foto.
+   Muestra un ícono de "expandir" sobre un fondo semi-transparente. */
+.galeria-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(232, 75, 138, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.galeria-overlay i {
+    color: var(--blanco);
+    font-size: 28px;
+}
+
+.galeria-item:hover .galeria-overlay {
+    opacity: 1;
+}
+
+/* ============================================
+   SECCIÓN TESTIMONIOS
+   ============================================ */
+.testimonios {
+    padding: 100px 0;
+    background-color: var(--crema);
+}
+
+/* El carrusel muestra las tarjetas en fila horizontal.
+   overflow: hidden esconde las que no caben en pantalla. */
+.testimonios-carrusel {
+    display: flex;
+    gap: 30px;
+    overflow: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Cada tarjeta de testimonio */
+.testimonio-card {
+    min-width: 100%;
+    background-color: var(--blanco);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+/* Estrellas amarillas de calificación */
+.testimonio-estrellas {
+    margin-bottom: 20px;
+}
+
+.testimonio-estrellas i {
+    color: var(--mango);
+    font-size: 20px;
+    margin: 0 2px;
+}
+
+/* El texto de la opinión */
+.testimonio-texto {
+    font-size: 18px;
+    color: #6B5B50;
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 25px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Información del autor (avatar + nombre + ubicación) */
+.testimonio-autor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Avatar con iniciales (círculo con las letras del nombre) */
+.autor-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--rosa);
+    color: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.autor-nombre {
+    font-weight: 600;
+    color: var(--chocolate);
+    font-size: 15px;
+}
+
+.autor-ubicacion {
+    font-size: 13px;
+    color: #8B7B70;
+}
+
+/* Botones de navegación del carrusel (flechas izq/der) */
+.carrusel-controles {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.carrusel-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--rosa);
+    background-color: transparent;
+    color: var(--rosa);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carrusel-btn:hover {
+    background-color: var(--rosa);
+    color: var(--blanco);
+}
+
+/* ============================================
+   SECCIÓN UBICACIÓN Y HORARIOS
+   ============================================ */
+.ubicacion {
+    padding: 100px 0;
+    background-color: var(--blanco);
+}
+
+/* Dos tarjetas de sede lado a lado */
+.sedes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+/* Cada tarjeta de sede */
+.sede-card {
+    background-color: var(--crema);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* El mapa dentro de la tarjeta */
+.sede-mapa {
+    width: 100%;
+    height: 250px;
+}
+
+.sede-mapa iframe {
+    width: 100%;
+    height: 100%;
+}
+
+/* Información de la sede debajo del mapa */
+.sede-info {
+    padding: 25px 30px 30px;
+}
+
+.sede-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--chocolate);
+    margin-bottom: 10px;
+}
+
+/* El ícono del pin de ubicación al lado del nombre */
+.sede-info h3 i {
+    color: var(--rosa);
+    margin-right: 8px;
+}
+
+.sede-direccion {
+    font-size: 14px;
+    color: #6B5B50;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* Cada línea de detalle (horario, teléfono) con ícono */
+.sede-detalle {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+    align-items: flex-start;
+}
+
+.sede-detalle i {
+    color: var(--menta);
+    font-size: 16px;
+    margin-top: 3px;
+    min-width: 20px;
+}
+
+.sede-detalle p {
+    font-size: 14px;
+    color: #6B5B50;
+    line-height: 1.6;
+}
+
+.sede-detalle strong {
+    color: var(--chocolate);
+}
+
+/* ============================================
+   SECCIÓN CONTACTO
+   ============================================ */
+.contacto {
+    padding: 100px 0;
+    background-color: var(--crema);
+}
+
+/* Info a la izquierda, formulario a la derecha */
+.contacto-contenido {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.contacto-info {
+    flex: 0 0 40%;
+}
+
+.contacto-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--chocolate);
+    margin-bottom: 15px;
+}
+
+.contacto-info > p {
+    font-size: 15px;
+    color: #6B5B50;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* Cada ítem de contacto (email, whatsapp, horario) */
+.contacto-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+.contacto-item i {
+    width: 44px;
+    height: 44px;
+    background-color: var(--blanco);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rosa);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.contacto-label {
+    font-size: 12px;
+    color: var(--menta);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+}
+
+.contacto-item p:not(.contacto-label) {
+    font-size: 15px;
+    color: var(--chocolate);
+}
+
+/* Íconos de redes sociales */
+.redes-sociales {
+    margin-top: 30px;
+}
+
+.redes-iconos {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.red-social {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--chocolate);
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.red-social:hover {
+    background-color: var(--rosa);
+    color: var(--blanco);
+    transform: translateY(-3px);
+}
+
+/* --- Formulario --- */
+.contacto-formulario {
+    flex: 1;
+    background-color: var(--blanco);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.form-grupo {
+    margin-bottom: 20px;
+}
+
+.form-grupo label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--chocolate);
+    margin-bottom: 6px;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #E8DDD5;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    color: var(--chocolate);
+    background-color: var(--blanco);
+    transition: border-color 0.3s ease;
+}
+
+/* Al hacer clic en un campo, el borde cambia a menta */
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+    outline: none;
+    border-color: var(--menta);
+}
+
+/* Dos campos en fila (email y teléfono lado a lado) */
+.form-fila {
+    display: flex;
+    gap: 15px;
+}
+
+.form-fila .form-grupo {
+    flex: 1;
+}
+
+.form-grupo textarea {
+    resize: vertical;
+}
+
+/* Botón de enviar */
+.btn-enviar {
+    width: 100%;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* ============================================
+   BOTÓN FLOTANTE DE WHATSAPP
+   ============================================
+   position: fixed = siempre visible, no se mueve al hacer scroll.
+   Está pegado a la esquina inferior derecha de la pantalla.
+   z-index: 999 = aparece por encima de casi todo.
+*/
+.whatsapp-flotante {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #25D366;
+    color: var(--blanco);
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-flotante:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+}
+
+/* Animación de "pulso" para llamar la atención */
+@keyframes pulso {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.whatsapp-flotante {
+    animation: pulso 2s infinite;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+    background-color: var(--chocolate);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 60px 0 0;
+}
+
+/* 4 columnas en fila */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blanco);
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.footer-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.footer-redes .red-social {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--blanco);
+}
+
+.footer-redes .red-social:hover {
+    background-color: var(--rosa);
+}
+
+.footer-col h4 {
+    color: var(--blanco);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Línea rosa debajo de cada título del footer */
+.footer-col h4::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2px;
+    background-color: var(--rosa);
+    margin-top: 8px;
+}
+
+/* Lista de enlaces */
+.footer-enlaces {
+    list-style: none;
+}
+
+.footer-enlaces li {
+    margin-bottom: 10px;
+}
+
+.footer-enlaces a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-enlaces a:hover {
+    color: var(--rosa);
+}
+
+/* Lista de horarios */
+.footer-horarios {
+    list-style: none;
+}
+
+.footer-horarios li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Información de contacto en el footer */
+.footer-contacto {
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-contacto i {
+    color: var(--menta);
+    width: 16px;
+}
+
+/* Barra final con copyright */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+}
+
+/* ============================================
+   ANIMACIONES AL HACER SCROLL
+   ============================================
+   Las secciones empiezan invisibles y "aparecen" suavemente
+   cuando las ves al hacer scroll. Es un efecto muy elegante
+   que usan los sitios web profesionales.
+*/
+.aparecer {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.aparecer.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE: Celular (pantallas menores a 768px)
+   ============================================
+*/
+@media (max-width: 768px) {
+    /* Mostrar el botón hamburguesa en celular */
+    .menu-btn {
+        display: flex;
+    }
+
+    /* El menú se apila verticalmente y se esconde */
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--blanco);
+        flex-direction: column;
+        padding: 20px 30px;
+        gap: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Cuando tiene la clase "activo", el menú se muestra */
+    .nav.activo {
+        display: flex;
+    }
+
+    .hero-titulo {
+        font-size: 42px;
+    }
+
+    .hero-descripcion {
+        font-size: 16px;
+    }
+
+    /* En celular, imagen y texto se apilan uno debajo del otro */
+    .nosotros-contenido {
+        flex-direction: column;
+    }
+
+    .nosotros-imagen {
+        flex: none;
+        width: 100%;
+    }
+
+    .seccion-titulo h2 {
+        font-size: 32px;
+    }
+
+    .nosotros-datos {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* En celular, una sola tarjeta por fila */
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Galería: una columna en celular */
+    .galeria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-item.grande {
+        grid-column: span 1;
+        height: 250px;
+    }
+
+    .testimonio-card {
+        padding: 25px;
+    }
+
+    .testimonio-texto {
+        font-size: 16px;
+    }
+
+    /* Sedes una debajo de la otra en celular */
+    .sedes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Contacto: info arriba, formulario abajo */
+    .contacto-contenido {
+        flex-direction: column;
+    }
+
+    .contacto-info {
+        flex: none;
+        width: 100%;
+    }
+
+    .form-fila {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .contacto-formulario {
+        padding: 25px;
+    }
+
+    /* Footer: una columna en celular */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}

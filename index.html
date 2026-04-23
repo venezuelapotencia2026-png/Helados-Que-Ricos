@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<!--
+    ¡Este es tu primer archivo HTML! 🎉
+    HTML = HyperText Markup Language (Lenguaje de Marcado)
+    Es el "esqueleto" de toda página web.
+    Todo lo que ves en internet está hecho con HTML.
+-->
+
+<html lang="es">
+<!-- "lang=es" le dice al navegador y a Google: "esta página está en español" -->
+
+<head>
+    <!-- El <head> es como la "ficha técnica" del sitio.
+         El visitante NO ve esto, pero el navegador y Google sí lo leen. -->
+
+    <!-- charset = el "idioma de caracteres". UTF-8 permite usar ñ, á, é, etc. -->
+    <meta charset="UTF-8">
+
+    <!-- Esto hace que el sitio se vea bien en celulares -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ========== SEO: Meta tags para Google ==========
+         Estas etiquetas son INVISIBLES para el visitante,
+         pero Google las lee para saber de qué trata tu sitio.
+         Es como poner una etiqueta en un frasco: "mermelada de fresa".
+         Sin etiqueta, Google no sabe qué hay dentro.
+    -->
+    <title>Helados Qué Ricos | Los mejores helados artesanales de Venezuela</title>
+
+    <!-- description = lo que Google muestra debajo del título en los resultados -->
+    <meta name="description" content="Helados Qué Ricos: helados artesanales con los sabores más auténticos de Venezuela. Más de 30 sabores en nuestras sedes de Valencia y Caracas. Pedidos por WhatsApp.">
+
+    <!-- keywords = palabras clave que ayudan a Google a entender tu negocio -->
+    <meta name="keywords" content="helados Venezuela, heladería Valencia, heladería Caracas, helados artesanales, helados naturales, Helados Qué Ricos">
+
+    <!-- author = quién hizo el sitio -->
+    <meta name="author" content="Helados Qué Ricos">
+
+    <!-- Open Graph: cómo se ve tu sitio cuando alguien lo comparte
+         en WhatsApp, Instagram, Facebook, etc.
+         Es como diseñar la "tarjeta de presentación" de tu enlace. -->
+    <meta property="og:title" content="Helados Qué Ricos | Los mejores helados de Venezuela">
+    <meta property="og:description" content="Más de 30 sabores artesanales hechos con ingredientes naturales. Visítanos en Valencia y Caracas.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_VE">
+
+    <!-- Google Fonts: traemos una letra bonita y profesional desde internet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome: biblioteca gratuita de íconos.
+         En vez de buscar imágenes de íconos, usamos esta "fuente"
+         que tiene miles de íconos listos. Es como tener un libro
+         de stickers digitales. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Aquí conectamos nuestro archivo de estilos (CSS) -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ========== HEADER (Barra de navegación) ==========
+         Es la barra que se queda fija arriba mientras haces scroll.
+         Como el letrero de una tienda: siempre visible.
+    -->
+    <header class="header" id="header">
+        <div class="header-contenido">
+            <!-- Logo / nombre de la heladería -->
+            <a href="#" class="logo">🍦 Helados Qué Ricos</a>
+
+            <!-- Botón hamburguesa: solo se ve en celular.
+                 Son 3 rayitas que al tocarlas abren el menú. -->
+            <button class="menu-btn" id="menu-btn" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- nav = navegación. Son los enlaces para saltar a cada sección -->
+            <nav class="nav" id="nav">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <a href="#menu" class="nav-link">Menú</a>
+                <a href="#galeria" class="nav-link">Galería</a>
+                <a href="#ubicacion" class="nav-link">Ubicación</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== HERO SECTION ==========
+         Es la primera cosa gigante que ves al abrir la página.
+         Como la vitrina principal de la heladería: debe ser
+         impactante y hacer que la gente quiera entrar.
+    -->
+    <section class="hero" id="inicio">
+        <!-- Capa oscura semi-transparente sobre la imagen de fondo
+             para que el texto blanco se lea bien -->
+        <div class="hero-overlay"></div>
+
+        <!-- Contenido del hero -->
+        <div class="hero-contenido">
+            <p class="hero-subtitulo">Bienvenidos a</p>
+            <h1 class="hero-titulo">Helados Qué Ricos</h1>
+            <p class="hero-descripcion">Los sabores más auténticos de Venezuela, hechos con ingredientes naturales y mucho amor desde 2020.</p>
+
+            <!-- Botones de acción: invitan al visitante a HACER algo -->
+            <div class="hero-botones">
+                <a href="#menu" class="btn btn-primario">Ver nuestros sabores</a>
+                <a href="#contacto" class="btn btn-secundario">Haz tu pedido</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN NOSOTROS ==========
+         Aquí contamos la historia de la heladería.
+         Los clientes quieren saber QUIÉN está detrás
+         de los helados que se comen. Genera confianza.
+    -->
+    <section class="nosotros aparecer" id="nosotros">
+        <div class="contenedor">
+
+            <!-- Título de la sección -->
+            <div class="seccion-titulo">
+                <p class="seccion-subtitulo">Conócenos</p>
+                <h2>Nuestra Historia</h2>
+                <div class="linea-decorativa"></div>
+            </div>
+
+            <!-- Contenido: imagen a la izquierda, texto a la derecha -->
+            <div class="nosotros-contenido">
+
+                <!-- Imagen del local o del equipo -->
+                <div class="nosotros-imagen">
+                    <img src="https://images.unsplash.com/photo-1570197571499-166b36435e9f?w=600&q=80"
+                         alt="Equipo de Helados Qué Ricos preparando helados artesanales">
+                </div>
+
+                <!-- Texto con la historia -->
+                <div class="nosotros-texto">
+                    <h3>Desde 2020 endulzando Venezuela</h3>
+                    <p>
+                        Helados Qué Ricos nació de un sueño familiar: llevar los sabores
+                        más auténticos de Venezuela a cada rincón del país. Lo que comenzó
+                        como una pequeña heladería en Valencia, hoy cuenta con dos sedes
+                        donde cada helado es preparado artesanalmente con ingredientes
+                        naturales y recetas que pasan de generación en generación.
+                    </p>
+                    <p>
+                        Creemos que un buen helado tiene el poder de crear momentos felices.
+                        Por eso, cada sabor que creamos está hecho con amor, dedicación y
+                        los mejores ingredientes de nuestra tierra venezolana.
+                    </p>
+
+                    <!-- Tarjetas con datos destacados -->
+                    <div class="nosotros-datos">
+                        <div class="dato">
+                            <i class="fas fa-ice-cream"></i>
+                            <span class="dato-numero">+30</span>
+                            <span class="dato-texto">Sabores</span>
+                        </div>
+                        <div class="dato">
+                            <i class="fas fa-store"></i>
+                            <span class="dato-numero">2</span>
+                            <span class="dato-texto">Sedes</span>
+                        </div>
+                        <div class="dato">
+                            <i class="fas fa-heart"></i>
+                            <span class="dato-numero">+5K</span>
+                            <span class="dato-texto">Clientes felices</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN MENÚ DE SABORES ==========
+         Esta es la sección estrella de una heladería.
+         Mostramos los sabores en tarjetas con foto, nombre,
+         descripción y precio. Como una vitrina digital.
+    -->
+    <section class="menu-section aparecer" id="menu">
+        <div class="contenedor">
+
+            <div class="seccion-titulo">
+                <p class="seccion-subtitulo">Lo más pedido</p>
+                <h2>Nuestros Sabores</h2>
+                <div class="linea-decorativa"></div>
+            </div>
+
+            <!-- Filtros: botones para ver categorías específicas -->
+            <div class="menu-filtros">
+                <button class="filtro-btn activo" data-filtro="todos">Todos</button>
+                <button class="filtro-btn" data-filtro="clasico">Clásicos</button>
+                <button class="filtro-btn" data-filtro="especial">Especiales</button>
+                <button class="filtro-btn" data-filtro="tropical">Tropicales</button>
+            </div>
+
+            <!-- Cuadrícula de tarjetas de sabores -->
+            <div class="menu-grid">
+
+                <!-- Tarjeta 1 -->
+                <div class="menu-card" data-categoria="clasico">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400&q=80"
+                             alt="Helado de chocolate">
+                        <span class="menu-badge">Popular</span>
+                    </div>
+                    <div class="menu-card-info">
+                        <h3>Chocolate Intenso</h3>
+                        <p>Cacao premium venezolano con trozos de brownie artesanal.</p>
+                        <div class="menu-card-footer">
+                            <span class="precio">$3.50</span>
+                            <a href="#contacto" class="btn-pedir">Pedir <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="menu-card" data-categoria="tropical">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=400&q=80"
+                             alt="Helado de mango">
+                        <span class="menu-badge especial-badge">Nuevo</span>
+                    </div>
+                    <div class="menu-card-info">
+                        <h3>Mango Maracuyá</h3>
+                        <p>La explosión tropical perfecta con frutas frescas de temporada.</p>
+                        <div class="menu-card-footer">
+                            <span class="precio">$4.00</span>
+                            <a href="#contacto" class="btn-pedir">Pedir <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="menu-card" data-categoria="clasico">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?w=400&q=80"
+                             alt="Helado de fresa">
+                    </div>
+                    <div class="menu-card-info">
+                        <h3>Fresa con Crema</h3>
+                        <p>Fresas naturales combinadas con nuestra crema artesanal suave.</p>
+                        <div class="menu-card-footer">
+                            <span class="precio">$3.50</span>
+                            <a href="#contacto" class="btn-pedir">Pedir <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="menu-card" data-categoria="especial">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80"
+                             alt="Helado de pistache">
+                        <span class="menu-badge">Premium</span>
+                    </div>
+                    <div class="menu-card-info">
+                        <h3>Pistache & Almendra</h3>
+                        <p>Nuestra receta especial con frutos secos tostados y miel.</p>
+                        <div class="menu-card-footer">
+                            <span class="precio">$5.00</span>
+                            <a href="#contacto" class="btn-pedir">Pedir <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5 -->
+                <div class="menu-card" data-categoria="tropical">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=400&q=80"
+                             alt="Helado de coco">
+                    </div>
+                    <div class="menu-card-info">
+                        <h3>Coco Caribeño</h3>
+                        <p>Coco rallado natural con un toque de leche condensada venezolana.</p>
+                        <div class="menu-card-footer">
+                            <span class="precio">$3.75</span>
+                            <a href="#contacto" class="btn-pedir">Pedir <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6 -->
+                <div class="menu-card" data-categoria="especial">
+                    <div class="menu-card-img">
+                        <img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=400&q=80"
+                             alt="Helado de dulce de leche">
+                        <span class="menu-badge especial-badge">Favorito</span>
+                    </div>
+                    <div class="menu-card-info">
+                        <h3>Dulce de Leche</h3>
+                        <p>El clásico latinoamericano con caramelo casero y nueces.</p>
+                        <div class="menu-card-footer">
+                            <span class="precio">$4.25</span>
+                            <a href="#contacto" class="btn-pedir">Pedir <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN GALERÍA ==========
+         Fotos del local, los productos y el equipo.
+         Una imagen vale más que mil palabras, especialmente
+         cuando se trata de helados. El mosaico hace que
+         se vea dinámico y moderno, como un feed de Instagram.
+    -->
+    <section class="galeria aparecer" id="galeria">
+        <div class="contenedor">
+
+            <div class="seccion-titulo">
+                <p class="seccion-subtitulo">Momentos dulces</p>
+                <h2>Nuestra Galería</h2>
+                <div class="linea-decorativa"></div>
+            </div>
+
+            <!-- Mosaico de fotos -->
+            <div class="galeria-grid">
+                <div class="galeria-item grande">
+                    <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?w=600&q=80"
+                         alt="Variedad de helados coloridos en vitrina">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1629385701021-fcd568a743e8?w=400&q=80"
+                         alt="Helado servido en cono con toppings">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?w=400&q=80"
+                         alt="Familia disfrutando helados juntos">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=400&q=80"
+                         alt="Preparación artesanal de helados">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="galeria-item grande">
+                    <img src="https://images.unsplash.com/photo-1570197571499-166b36435e9f?w=600&q=80"
+                         alt="Interior acogedor de la heladería">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1514849302-984523450cf4?w=400&q=80"
+                         alt="Sundae de helado con frutas y chocolate">
+                    <div class="galeria-overlay">
+                        <i class="fas fa-expand"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN TESTIMONIOS ==========
+         Las opiniones de clientes generan CONFIANZA.
+         Si alguien ve que otros clientes tuvieron una buena
+         experiencia, es más probable que quiera ir.
+         Es como el "boca a boca" digital.
+    -->
+    <section class="testimonios aparecer">
+        <div class="contenedor">
+
+            <div class="seccion-titulo">
+                <p class="seccion-subtitulo">Lo que dicen nuestros clientes</p>
+                <h2>Testimonios</h2>
+                <div class="linea-decorativa"></div>
+            </div>
+
+            <!-- Carrusel: contenedor que se desliza -->
+            <div class="testimonios-carrusel" id="carrusel">
+
+                <!-- Testimonio 1 -->
+                <div class="testimonio-card">
+                    <div class="testimonio-estrellas">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonio-texto">"Los mejores helados que he probado en Venezuela. El de chocolate intenso es una experiencia increíble. Mis hijos no paran de pedir que volvamos."</p>
+                    <div class="testimonio-autor">
+                        <div class="autor-avatar">MC</div>
+                        <div>
+                            <p class="autor-nombre">María C.</p>
+                            <p class="autor-ubicacion">Valencia, Venezuela</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="testimonio-card">
+                    <div class="testimonio-estrellas">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonio-texto">"El mango maracuyá es espectacular, se nota que usan frutas frescas de verdad. El local es súper bonito y la atención es excelente. 100% recomendado."</p>
+                    <div class="testimonio-autor">
+                        <div class="autor-avatar">JR</div>
+                        <div>
+                            <p class="autor-nombre">José R.</p>
+                            <p class="autor-ubicacion">Caracas, Venezuela</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="testimonio-card">
+                    <div class="testimonio-estrellas">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonio-texto">"Pedimos por WhatsApp para un cumpleaños y llegó perfecto. La torta helada de dulce de leche fue la sensación de la fiesta. ¡Gracias por tanto!"</p>
+                    <div class="testimonio-autor">
+                        <div class="autor-avatar">LP</div>
+                        <div>
+                            <p class="autor-nombre">Laura P.</p>
+                            <p class="autor-ubicacion">Valencia, Venezuela</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botones para navegar el carrusel -->
+            <div class="carrusel-controles">
+                <button class="carrusel-btn" id="carrusel-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carrusel-btn" id="carrusel-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN UBICACIÓN Y HORARIOS ==========
+         Información práctica: ¿dónde estamos? ¿cuándo abrimos?
+         Un mapa integrado ayuda al cliente a llegar sin perderse.
+         Los horarios evitan que lleguen y encuentren cerrado.
+    -->
+    <section class="ubicacion aparecer" id="ubicacion">
+        <div class="contenedor">
+
+            <div class="seccion-titulo">
+                <p class="seccion-subtitulo">Visítanos</p>
+                <h2>Nuestras Sedes</h2>
+                <div class="linea-decorativa"></div>
+            </div>
+
+            <!-- Dos sedes lado a lado -->
+            <div class="sedes-grid">
+
+                <!-- Sede Valencia -->
+                <div class="sede-card">
+                    <div class="sede-mapa">
+                        <!-- iframe = ventanita que muestra Google Maps.
+                             Esto es GRATIS, no necesitas cuenta de Google.
+                             Para obtener tu propio enlace de mapa:
+                             1. Ve a Google Maps
+                             2. Busca tu dirección
+                             3. Clic en "Compartir" → "Incorporar un mapa"
+                             4. Copia el código y reemplaza el src aquí -->
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125512.12!2d-68.05!3d10.18!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e8067e7e8f9a1d5%3A0x4c1b1f2b3e4d5e6f!2sValencia%2C%20Carabobo%2C%20Venezuela!5e0!3m2!1ses!2sve!4v1"
+                            width="100%"
+                            height="250"
+                            style="border:0; border-radius: 12px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            title="Mapa de la sede Valencia">
+                        </iframe>
+                    </div>
+                    <div class="sede-info">
+                        <h3><i class="fas fa-map-marker-alt"></i> Valencia</h3>
+                        <p class="sede-direccion">Av. Bolívar Norte, C.C. Ejemplo, Local 42, Valencia, Carabobo</p>
+
+                        <div class="sede-detalle">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <p><strong>Lunes a Viernes:</strong> 10:00 AM - 9:00 PM</p>
+                                <p><strong>Sábados y Domingos:</strong> 11:00 AM - 10:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="sede-detalle">
+                            <i class="fas fa-phone"></i>
+                            <p>+58 241-000-0000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sede Caracas -->
+                <div class="sede-card">
+                    <div class="sede-mapa">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125512.12!2d-66.9!3d10.49!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c2a58adcd824807%3A0x93dd2eae0a6e2e77!2sCaracas%2C%20Venezuela!5e0!3m2!1ses!2sve!4v1"
+                            width="100%"
+                            height="250"
+                            style="border:0; border-radius: 12px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            title="Mapa de la sede Caracas">
+                        </iframe>
+                    </div>
+                    <div class="sede-info">
+                        <h3><i class="fas fa-map-marker-alt"></i> Caracas</h3>
+                        <p class="sede-direccion">Av. Francisco de Miranda, C.C. Ejemplo, Local 15, Chacao, Caracas</p>
+
+                        <div class="sede-detalle">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <p><strong>Lunes a Viernes:</strong> 10:00 AM - 9:00 PM</p>
+                                <p><strong>Sábados y Domingos:</strong> 11:00 AM - 10:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="sede-detalle">
+                            <i class="fas fa-phone"></i>
+                            <p>+58 212-000-0000</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN CONTACTO ==========
+         Formulario para que los clientes escriban sin salir del sitio.
+         Usamos Formspree.io (servicio GRATUITO) para que los mensajes
+         lleguen a tu correo. No necesitas servidor ni programación extra.
+    -->
+    <section class="contacto aparecer" id="contacto">
+        <div class="contenedor">
+
+            <div class="seccion-titulo">
+                <p class="seccion-subtitulo">Escríbenos</p>
+                <h2>Contáctanos</h2>
+                <div class="linea-decorativa"></div>
+            </div>
+
+            <div class="contacto-contenido">
+
+                <!-- Lado izquierdo: información de contacto -->
+                <div class="contacto-info">
+                    <h3>¿Tienes alguna pregunta?</h3>
+                    <p>Estamos aquí para ayudarte. Escríbenos por el formulario, por WhatsApp o visítanos en cualquiera de nuestras sedes.</p>
+
+                    <div class="contacto-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <p class="contacto-label">Email</p>
+                            <p>info@heladosquericos.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contacto-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <p class="contacto-label">WhatsApp</p>
+                            <p>+58 412-000-0000</p>
+                        </div>
+                    </div>
+
+                    <div class="contacto-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <p class="contacto-label">Horario de atención</p>
+                            <p>Lunes a Domingo, 10:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Enlaces a redes sociales -->
+                    <div class="redes-sociales">
+                        <p class="contacto-label">Síguenos</p>
+                        <div class="redes-iconos">
+                            <!-- Reemplaza los # con los enlaces reales de tus redes -->
+                            <a href="#" class="red-social" aria-label="Instagram" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="red-social" aria-label="Facebook" target="_blank">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="red-social" aria-label="TikTok" target="_blank">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lado derecho: formulario -->
+                <div class="contacto-formulario">
+                    <!-- action="https://formspree.io/f/TU-ID"
+                         Formspree es un servicio GRATUITO que recibe los datos
+                         del formulario y te los envía a tu correo.
+                         Para activarlo:
+                         1. Ve a formspree.io y crea una cuenta gratis
+                         2. Crea un nuevo formulario
+                         3. Te darán un enlace como https://formspree.io/f/xABC123
+                         4. Reemplaza el # del action con ese enlace
+                    -->
+                    <form action="#" method="POST">
+                        <div class="form-grupo">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej: María García" required>
+                        </div>
+
+                        <div class="form-fila">
+                            <div class="form-grupo">
+                                <label for="email">Correo electrónico</label>
+                                <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                            </div>
+                            <div class="form-grupo">
+                                <label for="telefono">Teléfono</label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="+58 412-000-0000">
+                            </div>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="asunto">Asunto</label>
+                            <select id="asunto" name="asunto">
+                                <option value="">Selecciona una opción</option>
+                                <option value="pedido">Hacer un pedido</option>
+                                <option value="evento">Evento o fiesta</option>
+                                <option value="sugerencia">Sugerencia</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label for="mensaje">Tu mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos, ¿en qué podemos ayudarte?" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primario btn-enviar">
+                            <i class="fas fa-paper-plane"></i> Enviar mensaje
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ==========
+         La parte final del sitio. Como la contraportada de un libro.
+         Incluye: logo, enlaces rápidos, redes sociales, y créditos legales.
+    -->
+    <footer class="footer">
+        <div class="contenedor">
+            <div class="footer-grid">
+
+                <!-- Columna 1: Logo y descripción -->
+                <div class="footer-col">
+                    <a href="#inicio" class="footer-logo">🍦 Helados Qué Ricos</a>
+                    <p class="footer-desc">Los sabores más auténticos de Venezuela, hechos con ingredientes naturales y mucho amor.</p>
+                    <div class="redes-iconos footer-redes">
+                        <a href="#" class="red-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="red-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="red-social" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Enlaces rápidos -->
+                <div class="footer-col">
+                    <h4>Enlaces</h4>
+                    <ul class="footer-enlaces">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#menu">Menú</a></li>
+                        <li><a href="#galeria">Galería</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Horarios -->
+                <div class="footer-col">
+                    <h4>Horarios</h4>
+                    <ul class="footer-horarios">
+                        <li><span>Lunes - Viernes</span><span>10:00 AM - 9:00 PM</span></li>
+                        <li><span>Sábado - Domingo</span><span>11:00 AM - 10:00 PM</span></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Contacto -->
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <p class="footer-contacto"><i class="fas fa-map-marker-alt"></i> Valencia y Caracas, Venezuela</p>
+                    <p class="footer-contacto"><i class="fas fa-phone"></i> +58 412-000-0000</p>
+                    <p class="footer-contacto"><i class="fas fa-envelope"></i> info@heladosquericos.com</p>
+                </div>
+
+            </div>
+
+            <!-- Línea divisoria y créditos -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 Helados Qué Ricos. Todos los derechos reservados.</p>
+                <p>Hecho con <i class="fas fa-heart" style="color: var(--rosa);"></i> en Venezuela</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== BOTÓN FLOTANTE DE WHATSAPP ==========
+         Este botón siempre está visible en la esquina inferior derecha.
+         Al hacer clic, abre WhatsApp con un mensaje predeterminado.
+         Es como tener un vendedor disponible 24/7.
+
+         IMPORTANTE: Reemplaza 58412000000 con tu número real
+         (código de país + número, sin espacios ni guiones ni +)
+    -->
+    <a href="https://wa.me/58412000000?text=¡Hola!%20Quiero%20hacer%20un%20pedido%20de%20helados%20🍦"
+       class="whatsapp-flotante"
+       target="_blank"
+       aria-label="Chatea por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Conectamos JavaScript justo antes de cerrar body. -->
+    <script src="script.js"></script>
+
+</body>
+</html>
